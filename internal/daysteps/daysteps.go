@@ -20,10 +20,15 @@ type DaySteps struct {
 var (
 	errCountSteps             = errors.New("the number of steps must be greater than 0")
 	errDurationMustBePositive = errors.New("the duration must be positive")
+	errQuantityActivityData   = errors.New("incorrect number of parameters")
 )
 
 func (ds *DaySteps) Parse(dataString string) (err error) {
 	activityData := strings.Split(dataString, ",")
+
+	if len(activityData) != 2 {
+		return errQuantityActivityData
+	}
 
 	steps, err := strconv.Atoi(activityData[0])
 
@@ -52,10 +57,10 @@ func (ds *DaySteps) Parse(dataString string) (err error) {
 }
 
 func (ds DaySteps) ActionInfo() (string, error) {
-	template := "Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал."
+	template := "Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n"
 
 	distance := spentenergy.Distance(ds.Steps, ds.Height)
-	calories, err := spentenergy.RunningSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
+	calories, err := spentenergy.WalkingSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
 
 	if err != nil {
 		return "", err

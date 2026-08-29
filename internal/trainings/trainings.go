@@ -28,10 +28,16 @@ var (
 	errDurationMustBePositive = errors.New("the duration must be positive")
 	errEmptyActivityType      = errors.New("empty activity type")
 	errActivityType           = errors.New("неизвестный тип тренировки") // на ру ради тестов
+	errQuantityActivityData   = errors.New("incorrect number of parameters")
 )
 
 func (t *Training) Parse(dataString string) (err error) {
 	activityData := strings.Split(dataString, ",")
+
+	if len(activityData) != 3 {
+		return errQuantityActivityData
+	}
+
 	steps, err := strconv.Atoi(activityData[0])
 
 	if err != nil {
@@ -85,7 +91,7 @@ func (t Training) ActionInfo() (string, error) {
 		return "", err
 	}
 
-	template := "Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f"
+	template := "Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n"
 
-	return fmt.Sprintf(template, t.TrainingType, t.Duration, distance, averageSpeed, calories), nil
+	return fmt.Sprintf(template, t.TrainingType, t.Duration.Hours(), distance, averageSpeed, calories), nil
 }
