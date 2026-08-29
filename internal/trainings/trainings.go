@@ -27,7 +27,7 @@ var (
 	errCountSteps             = errors.New("the number of steps must be greater than 0")
 	errDurationMustBePositive = errors.New("the duration must be positive")
 	errEmptyActivityType      = errors.New("empty activity type")
-	errActivityType           = errors.New("неизвестный тип тренировки") // на ру ради тестов
+	errActivityType           = errors.New("неизвестный тип тренировки") // текст зафиксирован в ТЗ
 	errQuantityActivityData   = errors.New("incorrect number of parameters")
 )
 
